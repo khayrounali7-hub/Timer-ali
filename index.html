@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Elite 4K Clock — ساعة ذكية | مؤقت | منبه | 10 أنماط</title>
+<link rel="manifest" href="manifest.json">
+<link rel="canonical" href="https://elite-clock.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<!-- SEO -->
+<meta name="description" content="ساعة Elite 4K — ساعة رقمية فاخرة مع مؤقت ومنبه وعداد. 10 أنماط بصرية، 7 نغمات هادئة، 4 لغات. تعمل بدون إنترنت.">
+<meta name="keywords" content="ساعة رقمية, مؤقت, منبه, عداد, clock, timer, alarm, stopwatch, PWA, elite clock">
+<meta name="author" content="Elite Clock">
+<meta name="robots" content="index, follow">
+<meta name="language" content="Arabic">
+<!-- Open Graph (social sharing) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elite 4K Clock — ساعة ذكية فاخرة">
+<meta property="og:description" content="ساعة رقمية فاخرة مع مؤقت ومنبه وعداد. 10 أنماط، 7 نغمات هادئة، 4 لغات. تثبّت على هاتفك مجاناً.">
+<meta property="og:image" content="icon-512.png">
+<meta property="og:url" content="https://elite-clock.github.io/">
+<meta property="og:locale" content="ar_SA">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Elite 4K Clock">
+<meta name="twitter:description" content="ساعة رقمية فاخرة — 10 أنماط، مؤقت، منبه، نغمات هادئة">
+<meta name="twitter:image" content="icon-512.png">
+<!-- PWA -->
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Elite Clock">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@500&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400&family=Montserrat:wght@300;900&family=Cinzel:wght@700&family=Syncopate:wght@700&family=Playfair+Display:wght@700&display=swap');
+:root{--bg:#050505;--text:#d1d1d1;--accent:rgba(255,255,255,0.05);--glass-bg:rgba(0,0,0,0.92);--font-main:'Bebas Neue',sans-serif;}
+.mood-noir{--bg:#030303;--text:#a0a0a0;--accent:rgba(255,255,255,0.03);--glass-bg:rgba(5,5,5,0.96);}
+.mood-gold{--bg:#0c0b05;--text:#b39a6a;--accent:rgba(179,154,106,0.05);--glass-bg:rgba(12,11,5,0.96);}
+.mood-ocean{--bg:#05080c;--text:#5b7a9e;--accent:rgba(91,122,158,0.05);--glass-bg:rgba(5,8,12,0.96);}
+.mood-emerald{--bg:#050a07;--text:#5b8e73;--accent:rgba(91,142,115,0.05);--glass-bg:rgba(5,10,7,0.96);}
+.mood-velvet{--bg:#0a0508;--text:#8e5a6f;--accent:rgba(142,90,111,0.05);--glass-bg:rgba(10,5,8,0.96);}
+.mood-slate{--bg:#0f1115;--text:#7e8691;--accent:rgba(126,134,145,0.05);--glass-bg:rgba(15,17,21,0.96);}
+.mood-bronze{--bg:#0f0c0a;--text:#a67c5d;--accent:rgba(166,124,93,0.05);--glass-bg:rgba(15,12,10,0.96);}
+.mood-mystic{--bg:#08050c;--text:#7a6a9e;--accent:rgba(122,106,158,0.05);--glass-bg:rgba(8,5,12,0.96);}
+.mood-desert{--bg:#0d0a08;--text:#9e8a7a;--accent:rgba(158,138,122,0.05);--glass-bg:rgba(13,10,8,0.96);}
+.mood-carbon{--bg:#000;--text:#fff;--accent:rgba(255,255,255,0.1);--glass-bg:rgba(0,0,0,0.98);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+body,html{width:100%;height:100%;background-color:var(--bg);color:var(--text);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 1.2s cubic-bezier(0.4,0,0.2,1);}
+#stage{flex:1;display:flex;width:100%;padding:30px;gap:15px;align-items:center;justify-content:center;transition:0.8s ease;position:relative;}
+.rotated{transform:rotate(90deg);width:100vh!important;height:100vw!important;}
+.glass-card{flex:1;height:75%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.01) 0%,transparent 100%);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px);border-radius:35px;border:1px solid var(--accent);position:relative;overflow:hidden;}
+.glass-card::after{content:'';position:absolute;inset:0;border-radius:35px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.03),transparent 70%);pointer-events:none;}
+@keyframes tickPop{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.tick-anim{animation:tickPop 0.15s ease;}
+.digit{font-family:var(--font-main);font-size:clamp(30px,22vmin,45vh);line-height:1;transition:color 0.5s;}
+.label{font-size:8px;letter-spacing:5px;opacity:0.15;margin-top:20px;text-transform:uppercase;font-family:'Montserrat';}
+/* SW stage buttons */
+#sw-stage{display:none;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);gap:10px;}
+#sw-stage.show{display:flex;}
+.swb{padding:10px 24px;border-radius:50px;background:rgba(255,255,255,0.05);border:1px solid var(--accent);color:var(--text);font-size:11px;font-weight:900;letter-spacing:2px;cursor:pointer;transition:0.2s;backdrop-filter:blur(20px);font-family:inherit;}
+.swb:active{transform:scale(0.93);}
+.swb.prime{background:var(--text);color:var(--bg);border:none;}
+.swb:disabled{opacity:0.2;pointer-events:none;}
+/* Timer progress */
+#t-bar-outer{display:none;position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.05);border-radius:0 0 35px 35px;overflow:hidden;}
+#t-bar-outer.show{display:block;}
+#t-bar{height:100%;width:100%;background:var(--text);opacity:0.4;transition:width 1s linear;}
+/* Menu btn */
+.gear-btn{position:fixed;top:30px;left:30px;width:80px;height:40px;background:rgba(255,255,255,0.01);border:1px solid var(--accent);color:var(--text);border-radius:12px;cursor:pointer;z-index:2001;display:flex;align-items:center;justify-content:center;opacity:0.6;font-size:10px;font-weight:900;letter-spacing:1px;transition:opacity 0.2s;}
+.gear-btn:hover{opacity:1;}
+/* Alarm badge */
+#alarm-badge{display:none;position:fixed;top:30px;right:30px;background:var(--text);color:var(--bg);border-radius:10px;padding:6px 12px;font-size:10px;font-weight:900;letter-spacing:1px;z-index:2001;cursor:pointer;}
+#alarm-badge.show{display:block;}
+/* Date bar */
+#date-bar{position:fixed;bottom:0;width:100%;display:flex;align-items:center;justify-content:center;padding:8px;pointer-events:none;}
+#date-text{font-size:9px;letter-spacing:4px;opacity:0.1;font-family:'Montserrat';text-transform:uppercase;}
+/* Snooze toast */
+#snooze-toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--glass-bg);border:1px solid var(--accent);border-radius:20px;padding:8px 20px;font-size:11px;letter-spacing:1px;z-index:2002;backdrop-filter:blur(20px);white-space:nowrap;}
+#snooze-toast.show{display:block;}
+/* Alarm ring */
+#alarm-ring{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+#alarm-ring.show{display:flex;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+#ring-clock{font-family:var(--font-main);font-size:clamp(50px,15vw,130px);line-height:1;animation:pulse 1.1s infinite;}
+#ring-label{font-size:12px;letter-spacing:5px;opacity:0.45;margin-top:-8px;}
+.ring-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;}
+.ring-btns button{padding:12px 26px;border-radius:50px;font-size:11px;font-weight:900;letter-spacing:2px;cursor:pointer;border:1px solid var(--accent);background:rgba(255,255,255,0.05);color:var(--text);font-family:inherit;transition:0.2s;}
+.ring-btns button.prime{background:var(--text);color:var(--bg);border:none;}
+.ring-btns button:active{transform:scale(0.95);}
+/* Menu */
+#menu{position:fixed;top:0;left:-380px;width:360px;height:100%;background:var(--glass-bg);border-right:1px solid var(--accent);z-index:2000;padding:50px 26px 80px;transition:0.6s cubic-bezier(0.16,1,0.3,1);backdrop-filter:blur(60px);direction:rtl;overflow-y:auto;}
+#menu.open{left:0;}
+#menu::-webkit-scrollbar{width:2px;}
+#menu::-webkit-scrollbar-thumb{background:var(--accent);}
+.section{margin-bottom:24px;border-bottom:1px solid var(--accent);padding-bottom:18px;}
+.section:last-child{border-bottom:none;}
+.stitle{font-size:10px;letter-spacing:3px;opacity:0.3;margin-bottom:12px;font-weight:900;}
+select,input[type=number],input[type=text],input[type=time]{width:100%;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--accent);color:var(--text);font-size:13px;outline:none;margin-bottom:8px;-webkit-appearance:none;appearance:none;}
+input[type=time]{color-scheme:dark;}
+select option{background:#0a0a0a;}
+.btn{display:block;width:100%;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--accent);color:var(--text);font-size:11px;font-weight:700;letter-spacing:1px;outline:none;margin-bottom:8px;cursor:pointer;text-align:center;transition:0.2s;font-family:inherit;}
+.btn:hover{background:rgba(255,255,255,0.07);}
+.btn:active{transform:scale(0.97);}
+.btn.prime{background:var(--text);color:var(--bg);font-weight:900;border:none;}
+.btn.prime:hover{opacity:0.88;}
+.btn:disabled{opacity:0.2;pointer-events:none;}
+.brow{display:flex;gap:8px;}
+.bhalf{width:calc(50% - 4px);display:inline-block;}
+.nav-c{display:flex;gap:8px;margin-bottom:10px;}
+.nav-i{flex:1;padding:12px 4px;background:rgba(255,255,255,0.03);border:1px solid var(--accent);border-radius:12px;text-align:center;cursor:pointer;opacity:0.4;transition:0.25s;font-size:11px;font-weight:900;letter-spacing:1px;}
+.nav-i.active{opacity:1;background:var(--text);color:var(--bg);border-color:transparent;}
+#timer-panel{display:none;margin-top:8px;padding:14px;background:rgba(255,255,255,0.02);border-radius:12px;border:1px solid var(--accent);}
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;}
+.tgrid input{margin-bottom:0;text-align:center;font-family:var(--font-main);font-size:22px;padding:10px 4px;}
+.tgrid label{display:block;font-size:9px;letter-spacing:2px;opacity:0.3;text-align:center;margin-top:2px;}
+#t-prog-wrap{height:3px;background:rgba(255,255,255,0.05);border-radius:3px;margin-bottom:10px;overflow:hidden;}
+#t-prog{height:100%;width:100%;background:var(--text);border-radius:3px;transition:width 1s linear;opacity:0.45;}
+#sw-panel{display:none;margin-top:8px;}
+#sw-panel.show{display:block;}
+#lap-list{display:none;margin-top:8px;max-height:120px;overflow-y:auto;background:rgba(255,255,255,0.02);border-radius:12px;border:1px solid var(--accent);padding:8px;}
+#lap-list.show{display:block;}
+#lap-list::-webkit-scrollbar{width:2px;}
+#lap-list::-webkit-scrollbar-thumb{background:var(--accent);}
+.lap-i{font-size:11px;padding:5px 2px;border-bottom:1px solid var(--accent);display:flex;justify-content:space-between;gap:6px;opacity:0.7;font-family:'JetBrains Mono',monospace;}
+.lap-i:first-child{opacity:1;}
+.lap-i:last-child{border-bottom:none;}
+.lap-d{opacity:0.35;font-size:10px;}
+#alarm-list{margin-top:8px;}
+.al-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--accent);margin-bottom:6px;font-size:12px;font-family:'JetBrains Mono',monospace;}
+.al-time{font-size:14px;font-weight:700;min-width:46px;}
+.al-label{flex:1;font-size:10px;opacity:0.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.al-tog{width:32px;height:18px;border-radius:9px;background:rgba(255,255,255,0.08);border:1px solid var(--accent);position:relative;cursor:pointer;flex-shrink:0;transition:0.3s;}
+.al-tog.on{background:var(--text);border-color:transparent;}
+.al-tog::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,0.5);transition:0.3s;}
+.al-tog.on::after{left:16px;background:var(--bg);}
+.al-del{cursor:pointer;opacity:0.25;font-size:15px;flex-shrink:0;line-height:1;transition:opacity 0.2s;}
+.al-del:hover{opacity:1;}
+.vol-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;margin-top:4px;}
+.vol-lbl{font-size:10px;letter-spacing:2px;opacity:0.3;flex-shrink:0;}
+input[type=range]{flex:1;height:2px;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,0.1);border-radius:2px;border:none;outline:none;cursor:pointer;margin:0;padding:0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--text);cursor:pointer;}
+</style>
+</head>
+<body class="mood-noir">
+<button class="gear-btn" id="btn-menu" onclick="document.getElementById('menu').classList.toggle('open')">MENU</button>
+<div id="alarm-badge" onclick="document.getElementById('menu').classList.add('open')"></div>
+<div id="snooze-toast"></div>
+<div id="date-bar"><span id="date-text"></span></div>
+
+<div id="alarm-ring">
+  <div id="ring-clock">00:00</div>
+  <div id="ring-label">ALARM</div>
+  <div class="ring-btns">
+    <button class="prime" onclick="dismissAlarm()">DISMISS</button>
+    <button onclick="snoozeAlarm(5)">SNOOZE 5 MIN</button>
+    <button onclick="snoozeAlarm(10)">SNOOZE 10 MIN</button>
+  </div>
+</div>
+
+<div id="menu">
+  <h2 id="menu-title" style="font-weight:900;font-size:22px;margin-bottom:32px;color:var(--text);">ELITE SYSTEM</h2>
+
+  <div class="section">
+    <div class="stitle" id="t-lang">LANGUAGE</div>
+    <select id="lang-sel" onchange="changeLang(this.value)">
+      <option value="ar">العربية</option>
+      <option value="en">ENGLISH</option>
+      <option value="zh">中文</option>
+      <option value="ru">РУССКИЙ</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="stitle" id="t-mode">SYSTEM MODE</div>
+    <div class="nav-c">
+      <div class="nav-i active" id="n-clock" onclick="setMode('clock')">CLOCK</div>
+      <div class="nav-i" id="n-timer" onclick="openTimer()">TIMER</div>
+      <div class="nav-i" id="n-sw" onclick="setMode('sw')">SW</div>
+    </div>
+    <div id="timer-panel">
+      <div class="tgrid">
+        <div><input type="number" id="th" placeholder="00" min="0" max="99"><label>HH</label></div>
+        <div><input type="number" id="tm" placeholder="00" min="0" max="59"><label>MM</label></div>
+        <div><input type="number" id="ts" placeholder="00" min="0" max="59"><label>SS</label></div>
+      </div>
+      <div id="t-prog-wrap"><div id="t-prog"></div></div>
+      <select id="timer-tone" style="margin-bottom:8px;">
+        <option value="none">صامت</option>
+        <option value="bowl">وعاء التأمل</option>
+        <option value="chime">نغمة الريح</option>
+        <option value="harp">هارب هادئ</option>
+        <option value="soft_bell">جرس المعبد</option>
+        <option value="crystal">رنين بلوري</option>
+        <option value="ocean">أمواج المحيط</option>
+        <option value="gentle">صحوة لطيفة</option>
+        <option value="nature">نبضة الطبيعة</option>
+        <option value="rain">مطر ناعم</option>
+        <option value="oud">وتر العود</option>
+      </select>
+      <button class="btn prime" id="btn-tstart" onclick="startTimer()">START</button>
+      <div class="brow" id="t-ctrl" style="display:none;">
+        <button class="btn bhalf" id="btn-tpause" onclick="pauseTimer()">PAUSE</button>
+        <button class="btn bhalf" id="btn-treset" onclick="resetTimer()">RESET</button>
+      </div>
+    </div>
+    <div id="sw-panel">
+      <div class="brow" style="margin-bottom:8px;">
+        <button class="btn prime bhalf" id="btn-swss" onclick="swStartStop()">START</button>
+        <button class="btn bhalf" id="btn-swlap" onclick="swLap()" disabled>LAP</button>
+      </div>
+      <button class="btn" id="btn-swreset" onclick="swReset()">RESET</button>
+      <div id="lap-list"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="stitle" id="t-alarm">ALARM</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <input type="time" id="al-time" style="margin-bottom:0;">
+      <input type="text" id="al-lbl" placeholder="Label" maxlength="16" style="margin-bottom:0;">
+    </div>
+    <select id="alarm-tone" style="margin-bottom:8px;">
+        <option value="gentle">صحوة لطيفة</option>
+        <option value="bowl">وعاء التأمل</option>
+        <option value="chime">نغمة الريح</option>
+        <option value="soft_bell">جرس المعبد</option>
+        <option value="crystal">رنين بلوري</option>
+        <option value="harp">هارب هادئ</option>
+        <option value="birds">فجر الطيور</option>
+        <option value="ocean">أمواج المحيط</option>
+        <option value="nature">نبضة الطبيعة</option>
+        <option value="rain">مطر ناعم</option>
+        <option value="oud">وتر العود</option>
+    </select>
+    <button class="btn prime" id="btn-addal" onclick="addAlarm()">ADD ALARM</button>
+    <div id="alarm-list"></div>
+  </div>
+
+  <div class="section">
+    <div class="stitle" id="t-fonts">SYSTEM FONTS</div>
+    <select onchange="document.documentElement.style.setProperty('--font-main',this.value)">
+      <option value="'Bebas Neue',sans-serif">Swiss Bold</option>
+      <option value="'Orbitron',sans-serif">Cyber Pro</option>
+      <option value="'Space Grotesk',sans-serif">Modern Futura</option>
+      <option value="'Cinzel',serif">Royal Serif</option>
+      <option value="'JetBrains Mono',monospace">Tech Mono</option>
+      <option value="'Syncopate',sans-serif">Wide Impact</option>
+      <option value="'Playfair Display',serif">Luxury Classic</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="stitle" id="t-moods">MOODS & FEELINGS</div>
+    <select id="mood-sel" onchange="setMood(this.value)">
+      <option value="mood-noir">Noir — Mysterious</option>
+      <option value="mood-gold">Gold Leaf — Luxury</option>
+      <option value="mood-ocean">Deep Ocean — Calm</option>
+      <option value="mood-emerald">Emerald — Vitality</option>
+      <option value="mood-velvet">Royal Velvet — Passion</option>
+      <option value="mood-slate">Slate Stone — Solid</option>
+      <option value="mood-bronze">Dark Bronze — Nostalgia</option>
+      <option value="mood-mystic">Mystic — Imagination</option>
+      <option value="mood-desert">Desert Night — Reflection</option>
+      <option value="mood-carbon">Pure Carbon — Power</option>
+    </select>
+    <button class="btn" id="btn-cycle" onclick="toggleCycle()">AUTO CYCLE: OFF</button>
+  </div>
+
+  <div class="section">
+    <div class="stitle" id="t-display">DISPLAY CONTROL</div>
+    <button class="btn" id="btn-rotate" onclick="document.getElementById('stage').classList.toggle('rotated')">ROTATE SCREEN</button>
+    <button class="btn prime" id="btn-fs" onclick="toggleFS()">FULLSCREEN 4K</button>
+    <div class="brow">
+      <button class="btn bhalf" id="btn-24h" onclick="toggle24h()" style="margin-bottom:0;">12H MODE</button>
+      <button class="btn bhalf" id="btn-sec" onclick="toggleSec()" style="margin-bottom:0;">HIDE SEC</button>
+    </div>
+  </div>
+
+  <div class="section" style="border:none;">
+    <div class="stitle" id="t-audio">AUDIO SYSTEM</div>
+    <select id="s-mode">
+      <option value="none">SILENT</option>
+      <option value="tick">Mechanical Tick</option>
+      <option value="pulse">Deep Pulse</option>
+      <option value="bell">Crystal Bell</option>
+      <option value="hihat">Soft Hi-Hat</option>
+      <option value="sub">Low Sub</option>
+      <option value="rim">Rim Shot</option>
+      <option value="glass">Glass Tap</option>
+      <option value="wood">Wood Block</option>
+      <option value="synth">Synth Blip</option>
+    </select>
+    <button class="btn prime" id="btn-audio" onclick="initAudio()">ENABLE AUDIO</button>
+    <div class="vol-row">
+      <span class="vol-lbl">VOL</span>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="0.5" oninput="setVol(this.value)">
+      <span class="vol-lbl" id="vol-val">50%</span>
+    </div>
+    <button class="btn" id="btn-test" onclick="testSound()">TEST SOUND</button>
+  </div>
+</div>
+
+<div id="stage" onclick="document.getElementById('menu').classList.remove('open')">
+  <div class="glass-card">
+    <div class="digit" id="d1">00</div>
+    <div class="label" id="l1">HOURS</div>
+    <div id="t-bar-outer"><div id="t-bar"></div></div>
+  </div>
+  <div class="glass-card"><div class="digit" id="d2">00</div><div class="label" id="l2">MINUTES</div></div>
+  <div class="glass-card" id="card3" style="opacity:0.35;"><div class="digit" id="d3">00</div><div class="label" id="l3">SECONDS</div></div>
+  <div id="sw-stage">
+    <button class="swb prime" id="sw-ss" onclick="swStartStop()">START</button>
+    <button class="swb" id="sw-lap" onclick="swLap()" disabled>LAP</button>
+    <button class="swb" id="sw-reset" onclick="swReset()">RESET</button>
+  </div>
+</div>
+<script>
+/* === STATE === */
+let ctx=null,gain=null;
+let mode='clock';
+let tVal=0,tPaused=false,tOrig=0;
+let swVal=0,swRun=false,swIv=null,lapN=0,lapLast=0;
+let alarms=[];
+let ringIv=null,snoozeTO=null,snoozeLabel='';
+let h24=true,showSec=true,ampm=false;
+let vol=0.5;
+let lang='ar';
+let iv=null;
+let cycleOn=false,cycleIv=null,moodI=0;
+const MOODS=['mood-noir','mood-gold','mood-ocean','mood-emerald','mood-velvet','mood-slate','mood-bronze','mood-mystic','mood-desert','mood-carbon'];
+
+/* === i18n === */
+const T={
+  ar:{menu:"النظام المتميز",menu_btn:"القائمة",lang:"اللغة",mode:"وضع النظام",fonts:"الخطوط",
+      clock:"ساعة",timer:"مؤقت",sw:"عداد",start:"بدء",pause:"إيقاف",resume:"استئناف",reset:"إعادة",
+      disp:"عرض",rotate:"تدوير الشاشة",fs:"ملء الشاشة",moods:"الأحاسيس",audio:"الصوت",en_audio:"تفعيل الصوت",
+      h:"ساعات",m:"دقائق",s:"ثواني",fin:"انتهى الوقت!",alarm:"المنبه",add_alarm:"إضافة منبه",
+      lap:"لفة",stop:"وقف",go:"بدء",hide_s:"إخفاء ث",show_s:"إظهار ث",
+      m12:"12H",m24:"24H",test:"اختبار الصوت",cyc_off:"دوران: إيقاف",cyc_on:"دوران: تشغيل"},
+  en:{menu:"ELITE SYSTEM",menu_btn:"MENU",lang:"LANGUAGE",mode:"SYSTEM MODE",fonts:"FONTS",
+      clock:"CLOCK",timer:"TIMER",sw:"SW",start:"START",pause:"PAUSE",resume:"RESUME",reset:"RESET",
+      disp:"DISPLAY",rotate:"ROTATE SCREEN",fs:"FULLSCREEN 4K",moods:"MOODS",audio:"AUDIO",en_audio:"ENABLE AUDIO",
+      h:"HOURS",m:"MINUTES",s:"SECONDS",fin:"TIMER FINISHED!",alarm:"ALARM",add_alarm:"ADD ALARM",
+      lap:"LAP",stop:"STOP",go:"START",hide_s:"HIDE SEC",show_s:"SHOW SEC",
+      m12:"12H MODE",m24:"24H MODE",test:"TEST SOUND",cyc_off:"AUTO CYCLE: OFF",cyc_on:"AUTO CYCLE: ON"},
+  zh:{menu:"精英系统",menu_btn:"菜单",lang:"语言",mode:"系统模式",fonts:"字体",
+      clock:"时钟",timer:"计时器",sw:"秒表",start:"开始",pause:"暂停",resume:"继续",reset:"重置",
+      disp:"显示",rotate:"旋转屏幕",fs:"全屏",moods:"模式",audio:"音频",en_audio:"开启声音",
+      h:"小时",m:"分钟",s:"秒",fin:"计时结束!",alarm:"闹钟",add_alarm:"添加闹钟",
+      lap:"计次",stop:"停止",go:"开始",hide_s:"隐藏秒",show_s:"显示秒",
+      m12:"12H",m24:"24H",test:"测试声音",cyc_off:"自动:关",cyc_on:"自动:开"},
+  ru:{menu:"ЭЛИТНАЯ СИСТЕМА",menu_btn:"МЕНЮ",lang:"ЯЗЫК",mode:"РЕЖИМ",fonts:"ШРИФТЫ",
+      clock:"ЧАСЫ",timer:"ТАЙМЕР",sw:"СЕК",start:"ПУСК",pause:"ПАУЗА",resume:"ПРОДОЛЖ",reset:"СБРОС",
+      disp:"ЭКРАН",rotate:"ПОВОРОТ",fs:"ПОЛНЫЙ ЭКРАН",moods:"СТИЛИ",audio:"ЗВУК",en_audio:"ЗВУК ВКЛ",
+      h:"Ч",m:"МИН",s:"СЕК",fin:"ВРЕМЯ ВЫШЛО!",alarm:"БУДИЛЬНИК",add_alarm:"ДОБАВИТЬ",
+      lap:"КРУ",stop:"СТОП",go:"СТАРТ",hide_s:"СКРЫТЬ",show_s:"ПОКАЗАТЬ",
+      m12:"12Ч",m24:"24Ч",test:"ТЕСТ ЗВУКА",cyc_off:"АВТО: ВЫКЛ",cyc_on:"АВТО: ВКЛ"}
+};
+
+function t(k){return T[lang][k]||k;}
+
+/* === LANGUAGE === */
+function changeLang(l){
+  lang=l;
+  document.getElementById('menu-title').innerText=t('menu');
+  document.getElementById('btn-menu').innerText=t('menu_btn');
+  document.getElementById('t-lang').innerText=t('lang');
+  document.getElementById('t-mode').innerText=t('mode');
+  document.getElementById('t-fonts').innerText=t('fonts');
+  document.getElementById('t-display').innerText=t('disp');
+  document.getElementById('t-moods').innerText=t('moods');
+  document.getElementById('t-audio').innerText=t('audio');
+  document.getElementById('t-alarm').innerText=t('alarm');
+  document.getElementById('n-clock').innerText=t('clock');
+  document.getElementById('n-timer').innerText=t('timer');
+  document.getElementById('n-sw').innerText=t('sw');
+  document.getElementById('btn-tstart').innerText=t('start');
+  document.getElementById('btn-tpause').innerText=tPaused?t('resume'):t('pause');
+  document.getElementById('btn-rotate').innerText=t('rotate');
+  document.getElementById('btn-fs').innerText=t('fs');
+  document.getElementById('btn-audio').innerText=(ctx&&ctx.state==='running')?'● ACTIVE':t('en_audio');
+  document.getElementById('btn-addal').innerText=t('add_alarm');
+  document.getElementById('btn-24h').innerText=h24?t('m12'):t('m24');
+  document.getElementById('btn-sec').innerText=showSec?t('hide_s'):t('show_s');
+  document.getElementById('btn-swss').innerText=swRun?t('stop'):t('go');
+  document.getElementById('sw-ss').innerText=swRun?t('stop'):t('go');
+  document.getElementById('btn-swlap').innerText=t('lap');
+  document.getElementById('sw-lap').innerText=t('lap');
+  document.getElementById('btn-cycle').innerText=cycleOn?t('cyc_on'):t('cyc_off');
+  document.getElementById('btn-treset').innerText=t('reset');
+  document.getElementById('btn-swreset').innerText=t('reset');
+  document.getElementById('sw-reset').innerText=t('reset');
+  document.getElementById('btn-test').innerText=t('test');
+  document.getElementById('menu').style.direction=(l==='ar'?'rtl':'ltr');
+  setLabels();
+}
+
+function setLabels(){
+  if(mode==='clock'){
+    document.getElementById('l1').innerText=h24?t('h'):(ampm?'PM':'AM');
+    document.getElementById('l2').innerText=t('m');
+    document.getElementById('l3').innerText=t('s');
+  } else if(mode==='timer'){
+    document.getElementById('l1').innerText=t('h');
+    document.getElementById('l2').innerText=t('m');
+    document.getElementById('l3').innerText=t('s');
+  } else {
+    document.getElementById('l1').innerText=t('m');
+    document.getElementById('l2').innerText=t('s');
+    document.getElementById('l3').innerText='MS';
+  }
+}
+
+/* === DIGIT ANIMATION === */
+function setDig(id,val){
+  const el=document.getElementById(id);
+  if(el.innerText===val)return;
+  el.innerText=val;
+  el.classList.remove('tick-anim');
+  void el.offsetWidth;
+  el.classList.add('tick-anim');
+  setTimeout(()=>el.classList.remove('tick-anim'),200);
+}
+
+/* === DISPLAY === */
+function toggleFS(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+}
+function toggle24h(){
+  h24=!h24;
+  document.getElementById('btn-24h').innerText=h24?t('m12'):t('m24');
+  setLabels();
+}
+function toggleSec(){
+  showSec=!showSec;
+  document.getElementById('card3').style.display=showSec?'':'none';
+  document.getElementById('btn-sec').innerText=showSec?t('hide_s'):t('show_s');
+}
+
+/* === MOOD === */
+function setMood(m){
+  document.body.className=m;
+  moodI=MOODS.indexOf(m);
+  document.getElementById('mood-sel').value=m;
+}
+function toggleCycle(){
+  cycleOn=!cycleOn;
+  document.getElementById('btn-cycle').innerText=cycleOn?t('cyc_on'):t('cyc_off');
+  clearInterval(cycleIv); cycleIv=null;
+  if(cycleOn){cycleIv=setInterval(()=>{moodI=(moodI+1)%MOODS.length;setMood(MOODS[moodI]);},8000);}
+}
+
+/* === AUDIO === */
+function initAudio(){
+  if(!ctx){
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    gain=ctx.createGain();gain.gain.value=vol;gain.connect(ctx.destination);
+  }
+  if(ctx.state==='suspended')ctx.resume();
+  document.getElementById('btn-audio').innerText='● ACTIVE';
+}
+function setVol(v){
+  vol=parseFloat(v);
+  document.getElementById('vol-val').innerText=Math.round(vol*100)+'%';
+  if(gain)gain.gain.value=vol;
+}
+function _play(freq,type,dur,startVol){
+  if(!ctx||ctx.state!=='running')return;
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(gain);
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(startVol,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+dur);
+  o.start();o.stop(ctx.currentTime+dur);
+}
+function _playRamp(f1,f2,type,dur,startVol){
+  if(!ctx||ctx.state!=='running')return;
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(gain);
+  o.type=type;o.frequency.setValueAtTime(f1,ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(f2,ctx.currentTime+dur);
+  g.gain.setValueAtTime(startVol,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+dur);
+  o.start();o.stop(ctx.currentTime+dur);
+}
+function playSound(force){
+  if(!ctx||ctx.state!=='running')return;
+  const m=force||document.getElementById('s-mode').value;
+  if(m==='none')return;
+  switch(m){
+    case 'tick': _play(1100,'square',0.05,0.35);break;
+    case 'pulse': _playRamp(80,40,'sine',0.3,0.55);break;
+    case 'bell': _playRamp(2200,1800,'sine',0.65,0.28);break;
+    case 'hihat': _play(7800,'sawtooth',0.04,0.12);break;
+    case 'sub': _play(55,'sine',0.4,0.75);break;
+    case 'rim': _playRamp(400,200,'triangle',0.1,0.45);break;
+    case 'glass': _playRamp(3400,3000,'sine',0.5,0.22);break;
+    case 'wood': _playRamp(600,400,'triangle',0.08,0.5);break;
+    case 'synth':
+      _play(440,'square',0.06,0.2);
+      setTimeout(()=>_play(880,'square',0.06,0.2),60);
+      break;
+  }
+}
+function testSound(){if(!ctx)initAudio();setTimeout(()=>playSound(),100);}
+/* === CALM TONES ENGINE === */
+// Core tone builder: sine wave with attack/decay envelope
+function _note(freq,attack,sustain,decay,vol,delayMs,vibrato){
+  if(!ctx||ctx.state!=='running')return;
+  delayMs=delayMs||0;
+  setTimeout(()=>{
+    const now=ctx.currentTime;
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    // Optional vibrato LFO
+    if(vibrato){
+      const lfo=ctx.createOscillator(),lfoG=ctx.createGain();
+      lfo.frequency.value=vibrato.rate||5;
+      lfoG.gain.value=vibrato.depth||3;
+      lfo.connect(lfoG);lfoG.connect(o.frequency);
+      lfo.start(now);lfo.stop(now+attack+sustain+decay+0.1);
+    }
+    o.connect(g);g.connect(gain);
+    o.type='sine';o.frequency.value=freq;
+    // Smooth attack → sustain → exponential decay
+    g.gain.setValueAtTime(0,now);
+    g.gain.linearRampToValueAtTime(vol,now+attack);
+    g.gain.setValueAtTime(vol,now+attack+sustain);
+    g.gain.exponentialRampToValueAtTime(0.00001,now+attack+sustain+decay);
+    o.start(now);o.stop(now+attack+sustain+decay+0.05);
+  },delayMs);
+}
+// Harmonic stack: fundamental + overtones for natural timbre
+function _harmonic(fund,harmonics,dur,baseVol,delayMs){
+  harmonics.forEach(h=>{
+    _note(fund*h.ratio,0.01,dur*0.3,dur*0.7,baseVol*h.vol,delayMs||0);
+  });
+}
+// Soft noise burst (for breath/nature textures)
+function _noise(dur,vol,delayMs){
+  if(!ctx||ctx.state!=='running')return;
+  delayMs=delayMs||0;
+  setTimeout(()=>{
+    const bufSize=ctx.sampleRate*dur;
+    const buf=ctx.createBuffer(1,bufSize,ctx.sampleRate);
+    const data=buf.getChannelData(0);
+    for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*0.3;
+    const src=ctx.createBufferSource();
+    src.buffer=buf;
+    const filt=ctx.createBiquadFilter();
+    filt.type='bandpass';filt.frequency.value=800;filt.Q.value=0.5;
+    const g=ctx.createGain();
+    src.connect(filt);filt.connect(g);g.connect(gain);
+    const now=ctx.currentTime;
+    g.gain.setValueAtTime(0,now);
+    g.gain.linearRampToValueAtTime(vol,now+0.1);
+    g.gain.exponentialRampToValueAtTime(0.00001,now+dur);
+    src.start(now);src.stop(now+dur+0.05);
+  },delayMs);
+}
+
+function playCalmTone(type){
+  if(!ctx||ctx.state!=='running')return;
+  switch(type){
+
+    case 'bowl':{
+      // Tibetan singing bowl — 432Hz fundamental + rich overtone series
+      // Slow attack, very long decay, multiple harmonics
+      const h=[{ratio:1,vol:1},{ratio:2.756,vol:0.35},{ratio:5.404,vol:0.15},{ratio:8.933,vol:0.07}];
+      _harmonic(432,h,4.5,0.24,0);
+      // Second partial strike at 1s for depth
+      setTimeout(()=>_harmonic(432,h,4.0,0.12,0),1200);
+      break;
+    }
+
+    case 'chime':{
+      // Wind chime — pentatonic intervals, each note independent decay
+      const notes=[
+        {f:1046,d:0,dur:3.0,v:0.20},
+        {f:1318,d:280,dur:2.8,v:0.16},
+        {f:880, d:520,dur:3.2,v:0.18},
+        {f:1175,d:820,dur:2.5,v:0.14},
+        {f:784, d:1100,dur:3.0,v:0.12},
+      ];
+      notes.forEach(n=>{
+        _harmonic(n.f,[{ratio:1,vol:1},{ratio:2.1,vol:0.2},{ratio:4.3,vol:0.06}],n.dur,n.v,n.d);
+      });
+      break;
+    }
+
+    case 'harp':{
+      // Concert harp — glissando arpeggio, Cmaj7 voicing
+      const scale=[261,329,392,523,659,784,1046,1318];
+      scale.forEach((f,i)=>{
+        _harmonic(f,[{ratio:1,vol:1},{ratio:2,vol:0.25},{ratio:3,vol:0.08}],2.5,0.16,i*90);
+      });
+      break;
+    }
+
+    case 'nature':{
+      // Forest ambience — layered low drones + high shimmer + breath noise
+      // Deep earth drone
+      _note(55,0.4,1.5,1.5,0.18,0);
+      _note(82,0.3,1.2,1.2,0.10,0);
+      // Shimmer high
+      _note(1760,0.1,0.3,0.8,0.06,200);
+      _note(2093,0.1,0.2,0.7,0.04,500);
+      // Soft breath texture
+      _noise(1.5,0.04,0);
+      // Repeat pulse
+      setTimeout(()=>{
+        _note(55,0.4,1.5,1.5,0.14,0);
+        _note(82,0.3,1.2,1.2,0.08,0);
+        _noise(1.2,0.03,0);
+      },2200);
+      break;
+    }
+
+    case 'soft_bell':{
+      // Temple bell — slow attack, warm decay, slight vibrato tail
+      _harmonic(528,[{ratio:1,vol:1},{ratio:2,vol:0.3},{ratio:3.01,vol:0.12},{ratio:4.2,vol:0.05}],5.0,0.26,0);
+      setTimeout(()=>{_note(528,0.05,0.5,3.0,0.08,0,{rate:4,depth:2});},500);
+      break;
+    }
+
+    case 'gentle':{
+      // Gentle wake — ascending warm fourths, like a sunrise
+      const wake=[{f:293,d:0},{f:349,d:350},{f:440,d:700},{f:587,d:1050},{f:698,d:1400}];
+      wake.forEach(n=>{
+        _harmonic(n.f,[{ratio:1,vol:1},{ratio:2,vol:0.22},{ratio:3,vol:0.07}],2.8,0.17,n.d);
+      });
+      break;
+    }
+
+    case 'birds':{
+      // Dawn chorus — layered warbles with natural variation
+      const trill=(base,steps,ms)=>steps.forEach((s,i)=>_note(base*s,0.02,0.06,0.12,0.09,ms+i*110));
+      trill(1046,[1,1.12,1,1.19,1.12],0);
+      trill(1318,[1,1.08,1.15,1,1.08],500);
+      trill(880,[1,1.19,1.12,1.19,1],1100);
+      trill(1046,[1.12,1,1.19,1,1.12],1700);
+      _noise(2.5,0.025,0);
+      break;
+    }
+
+    case 'ocean':{
+      // Ocean waves — low rumble + shimmer, rhythmic swell
+      _note(60,0.8,2.0,2.5,0.20,0);
+      _note(80,0.6,1.5,2.0,0.10,0);
+      _noise(4.5,0.06,0);
+      _note(1200,0.3,0.5,1.5,0.04,800);
+      _note(1600,0.2,0.3,1.2,0.03,1400);
+      setTimeout(()=>{_note(60,0.8,2.0,2.0,0.15,0);_noise(3.0,0.04,0);},3000);
+      break;
+    }
+
+    case 'crystal':{
+      // Crystal resonance — pure overtones, meditative
+      _harmonic(396,[{ratio:1,vol:1},{ratio:1.5,vol:0.4},{ratio:2,vol:0.2},{ratio:3,vol:0.08}],4.0,0.22,0);
+      _harmonic(528,[{ratio:1,vol:0.6},{ratio:1.5,vol:0.25},{ratio:2,vol:0.1}],3.5,0.14,800);
+      _harmonic(639,[{ratio:1,vol:0.4},{ratio:2,vol:0.15}],3.0,0.10,1800);
+      break;
+    }
+
+    case 'rain':{
+      // Soft rain — white noise texture with occasional drip tones
+      _noise(4.0,0.08,0);
+      [0,300,700,1100,1600,2200].forEach(d=>_note(
+        1800+Math.sin(d)*200, 0.01, 0.03, 0.3, 0.06, d));
+      setTimeout(()=>_noise(3.0,0.06,0),2500);
+      break;
+    }
+
+    case 'oud':{
+      // Oud-inspired — Arabic string, warm decay with shimmer
+      const oudNotes=[{f:220,d:0,v:0.28},{f:293,d:200,v:0.22},{f:369,d:450,v:0.18},{f:440,d:750,v:0.14}];
+      oudNotes.forEach(n=>{
+        _harmonic(n.f,[{ratio:1,vol:1},{ratio:2,vol:0.4},{ratio:3,vol:0.2},{ratio:4,vol:0.08}],3.0,n.v,n.d);
+      });
+      break;
+    }
+  }
+}
+function playTimerEnd(){
+  // uses selected timer tone
+  const tone=document.getElementById('timer-tone')?.value||'bowl';
+  if(tone==='none')return;
+  playCalmTone(tone);
+  setTimeout(()=>playCalmTone(tone),2000);
+  setTimeout(()=>playCalmTone(tone),4000);
+}
+function playAlarm(){
+  if(!ctx||ctx.state!=='running')return;
+  playCalmTone(currentAlarmTone||'gentle');
+}
+
+/* === CLOCK === */
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let lastAlarmMin='';
+
+function clockTick(){
+  const d=new Date();
+  let h=d.getHours();
+  ampm=h>=12;
+  if(!h24){h=h%12||12;}
+  setDig('d1',String(h).padStart(2,'0'));
+  setDig('d2',String(d.getMinutes()).padStart(2,'0'));
+  setDig('d3',String(d.getSeconds()).padStart(2,'0'));
+  document.getElementById('date-text').innerText=
+    DAYS[d.getDay()]+'  '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+  setLabels();
+  playSound();
+  // check alarms only at second 0
+  if(d.getSeconds()===0){
+    const now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    if(now!==lastAlarmMin){
+      lastAlarmMin=now;
+      alarms.forEach(a=>{if(a.on&&a.time===now)triggerAlarm(a.label,now,a.tone||'gentle');});
+    }
+  }
+}
+
+/* === TIMER === */
+function openTimer(){
+  const p=document.getElementById('timer-panel');
+  const isOpen=p.style.display==='block';
+  hideSwPanel();
+  p.style.display=isOpen&&mode!=='timer'?'none':'block';
+  document.querySelectorAll('.nav-i').forEach(x=>x.classList.remove('active'));
+  document.getElementById('n-timer').classList.add('active');
+}
+
+function startTimer(){
+  const h=parseInt(document.getElementById('th').value)||0;
+  const m=parseInt(document.getElementById('tm').value)||0;
+  const s=parseInt(document.getElementById('ts').value)||0;
+  tVal=(h*3600)+(m*60)+s;tOrig=tVal;
+  if(tVal<=0)return;
+  tPaused=false;mode='timer';
+  clearInterval(iv);clearInterval(swIv);
+  hideSwPanel();
+  document.getElementById('sw-stage').classList.remove('show');
+  document.getElementById('btn-tstart').style.display='none';
+  document.getElementById('t-ctrl').style.display='flex';
+  document.getElementById('t-bar-outer').classList.add('show');
+  document.getElementById('menu').classList.remove('open');
+  setLabels();
+  updateTimerDig();updateTimerProg();
+  iv=setInterval(timerTick,1000);
+}
+
+function timerTick(){
+  if(!tPaused&&tVal>0){tVal--;updateTimerDig();updateTimerProg();playSound();}
+  if(tVal<=0&&!tPaused){
+    clearInterval(iv);iv=null;
+    const d=new Date();
+    playTimerEnd();
+    triggerAlarm(t('fin'),String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
+    resetTimer();setMode('clock');
+  }
+}
+
+function pauseTimer(){
+  tPaused=!tPaused;
+  document.getElementById('btn-tpause').innerText=tPaused?t('resume'):t('pause');
+  if(!tPaused)iv=setInterval(timerTick,1000);
+  else clearInterval(iv);
+}
+
+function resetTimer(){
+  clearInterval(iv);iv=null;
+  tVal=tOrig;tPaused=false;
+  updateTimerDig();updateTimerProg();
+  document.getElementById('btn-tpause').innerText=t('pause');
+  document.getElementById('btn-tstart').style.display='block';
+  document.getElementById('t-ctrl').style.display='none';
+  document.getElementById('t-bar-outer').classList.remove('show');
+}
+
+function updateTimerDig(){
+  const h=Math.floor(tVal/3600),m=Math.floor((tVal%3600)/60),s=tVal%60;
+  setDig('d1',String(h).padStart(2,'0'));
+  setDig('d2',String(m).padStart(2,'0'));
+  setDig('d3',String(s).padStart(2,'0'));
+}
+
+function updateTimerProg(){
+  if(!tOrig)return;
+  const pct=(tVal/tOrig)*100;
+  document.getElementById('t-prog').style.width=pct+'%';
+  document.getElementById('t-bar').style.width=pct+'%';
+}
+
+/* === STOPWATCH === */
+function showSwPanel(){
+  document.getElementById('sw-panel').classList.add('show');
+  document.getElementById('sw-stage').classList.add('show');
+  document.getElementById('lap-list').classList.add('show');
+}
+function hideSwPanel(){
+  document.getElementById('sw-panel').classList.remove('show');
+  document.getElementById('sw-stage').classList.remove('show');
+  document.getElementById('lap-list').classList.remove('show');
+}
+
+function swStartStop(){
+  if(!swRun){
+    swRun=true;lapLast=swVal;
+    swIv=setInterval(()=>{swVal+=10;updateSwDig();},10);
+    document.getElementById('btn-swss').innerText=t('stop');
+    document.getElementById('sw-ss').innerText=t('stop');
+    document.getElementById('sw-ss').classList.add('prime');
+    document.getElementById('btn-swlap').disabled=false;
+    document.getElementById('sw-lap').disabled=false;
+  } else {
+    swRun=false;clearInterval(swIv);
+    document.getElementById('btn-swss').innerText=t('go');
+    document.getElementById('sw-ss').innerText=t('go');
+    document.getElementById('sw-ss').classList.remove('prime');
+    document.getElementById('btn-swlap').disabled=true;
+    document.getElementById('sw-lap').disabled=true;
+  }
+}
+
+function swLap(){
+  lapN++;
+  const diff=swVal-lapLast;lapLast=swVal;
+  const fmt=v=>{
+    const mm=Math.floor(v/60000),ss=Math.floor((v%60000)/1000),ms=Math.floor((v%1000)/10);
+    return String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')+'.'+String(ms).padStart(2,'0');
+  };
+  const div=document.createElement('div');
+  div.className='lap-i';
+  div.innerHTML='<span>LAP '+String(lapN).padStart(2,'0')+'</span><span>'+fmt(swVal)+'</span><span class="lap-d">+'+fmt(diff)+'</span>';
+  document.getElementById('lap-list').prepend(div);
+  playSound('hihat');
+}
+
+function swReset(){
+  swRun=false;clearInterval(swIv);swIv=null;
+  swVal=0;lapN=0;lapLast=0;
+  updateSwDig();
+  document.getElementById('lap-list').innerHTML='';
+  document.getElementById('btn-swss').innerText=t('go');
+  document.getElementById('sw-ss').innerText=t('go');
+  document.getElementById('sw-ss').classList.remove('prime');
+  document.getElementById('btn-swlap').disabled=true;
+  document.getElementById('sw-lap').disabled=true;
+}
+
+function updateSwDig(){
+  const mm=Math.floor(swVal/60000),ss=Math.floor((swVal%60000)/1000),ms=Math.floor((swVal%1000)/10);
+  document.getElementById('d1').innerText=String(mm).padStart(2,'0');
+  document.getElementById('d2').innerText=String(ss).padStart(2,'0');
+  document.getElementById('d3').innerText=String(ms).padStart(2,'0');
+}
+
+/* === ALARM === */
+function addAlarm(){
+  const time=document.getElementById('al-time').value;
+  const lbl=document.getElementById('al-lbl').value.trim()||'ALARM';
+  if(!time)return;
+  const atone=document.getElementById('alarm-tone')?.value||'gentle';
+  alarms.push({id:Date.now(),time,label:lbl,on:true,tone:atone});
+  renderAlarms();
+  document.getElementById('al-time').value='';
+  document.getElementById('al-lbl').value='';
+  updateBadge();
+}
+function delAlarm(id){alarms=alarms.filter(a=>a.id!==id);renderAlarms();updateBadge();}
+function togAlarm(id){const a=alarms.find(a=>a.id===id);if(a){a.on=!a.on;renderAlarms();updateBadge();}}
+function renderAlarms(){
+  const list=document.getElementById('alarm-list');
+  list.innerHTML='';
+  alarms.forEach(a=>{
+    const d=document.createElement('div');d.className='al-item';
+    d.innerHTML='<span class="al-time">'+a.time+'</span><span class="al-label">'+a.label+'</span>'+
+      '<div class="al-tog'+(a.on?' on':'')+'" onclick="togAlarm('+a.id+')"></div>'+
+      '<span class="al-del" onclick="delAlarm('+a.id+')">✕</span>';
+    list.appendChild(d);
+  });
+}
+function updateBadge(){
+  const n=alarms.filter(a=>a.on).length;
+  const b=document.getElementById('alarm-badge');
+  if(n>0){b.innerText='⏰ '+n;b.classList.add('show');}
+  else b.classList.remove('show');
+}
+let currentAlarmTone='gentle';
+function triggerAlarm(label,timeStr,tone){
+  document.getElementById('ring-clock').innerText=timeStr||'--:--';
+  document.getElementById('ring-label').innerText=label.toUpperCase();
+  document.getElementById('alarm-ring').classList.add('show');
+  currentAlarmTone=tone||'gentle';
+  if(ctx&&ctx.state==='running'){clearInterval(ringIv);playAlarm();ringIv=setInterval(playAlarm,3500);}
+  snoozeLabel=label;
+}
+function dismissAlarm(){
+  document.getElementById('alarm-ring').classList.remove('show');
+  clearInterval(ringIv);ringIv=null;
+  clearTimeout(snoozeTO);snoozeTO=null;
+  document.getElementById('snooze-toast').classList.remove('show');
+  alarms.forEach(a=>{if(!a.on)a.on=true;});
+  renderAlarms();updateBadge();
+}
+function snoozeAlarm(mins){
+  document.getElementById('alarm-ring').classList.remove('show');
+  clearInterval(ringIv);ringIv=null;
+  const toast=document.getElementById('snooze-toast');
+  toast.innerText='⏰ SNOOZE — '+mins+' MIN';
+  toast.classList.add('show');
+  snoozeTO=setTimeout(()=>{
+    toast.classList.remove('show');
+    const d=new Date();
+    triggerAlarm(snoozeLabel,String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
+  },mins*60000);
+}
+
+/* === MODE SWITCH === */
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.nav-i').forEach(x=>x.classList.remove('active'));
+  document.getElementById('n-'+m).classList.add('active');
+  clearInterval(iv);iv=null;
+
+  // reset timer UI
+  document.getElementById('timer-panel').style.display='none';
+  document.getElementById('btn-tstart').style.display='block';
+  document.getElementById('t-ctrl').style.display='none';
+  document.getElementById('t-bar-outer').classList.remove('show');
+  // reset sw
+  hideSwPanel();
+
+  if(m==='clock'){
+    clearInterval(swIv);
+    swRun=false;swVal=0;lapN=0;lapLast=0;
+    document.getElementById('sw-ss').classList.remove('prime');
+    document.getElementById('sw-ss').innerText=t('go');
+    document.getElementById('btn-swss').innerText=t('go');
+    document.getElementById('btn-swlap').disabled=true;
+    document.getElementById('sw-lap').disabled=true;
+    clockTick();
+    iv=setInterval(clockTick,1000);
+  } else if(m==='sw'){
+    clearInterval(swIv);
+    swRun=false;swVal=0;lapN=0;lapLast=0;
+    document.getElementById('lap-list').innerHTML='';
+    document.getElementById('sw-ss').innerText=t('go');
+    document.getElementById('btn-swss').innerText=t('go');
+    document.getElementById('sw-ss').classList.remove('prime');
+    document.getElementById('btn-swlap').disabled=true;
+    document.getElementById('sw-lap').disabled=true;
+    showSwPanel();
+    updateSwDig();
+  }
+  setLabels();
+}
+
+/* === INIT === */
+changeLang('ar');
+setMood('mood-noir');
+setMode('clock');
+
+// PWA Service Worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
